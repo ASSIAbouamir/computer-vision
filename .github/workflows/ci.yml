@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            pipeline
+            simulation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # The YOLO detector is replaced by random boxes in these tests.
+      - run: pip install "mesa>=3.0,<4" networkx numpy pandas scipy scikit-learn opencv-python-headless matplotlib
+      - run: python test_pipeline.py
+      - run: python test_mesa_simulation.py

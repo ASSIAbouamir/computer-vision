@@ -11,7 +11,8 @@ class CrowdModel(mesa.Model):
         self.space = mesa.space.ContinuousSpace(width, height, True)
         self.steps_count = 0
 
-        self.scenario = scenario
+        # Mesa réserve l'attribut "scenario" dans ses versions récentes
+        self.scenario_name = scenario
         self.init_metrics = init_metrics
         
         # Create agents - MESA v3.x automatically manages them

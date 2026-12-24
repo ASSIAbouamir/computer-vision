@@ -19,7 +19,7 @@ class PedestrianAgent(mesa.Agent):
         # Simple movement logic: move towards goal or random walk
         # For "panic" scenario, we might increase speed or align with neighbors
         
-        if self.model.scenario == 'panic':
+        if self.model.scenario_name == 'panic':
             self.speed = 2.0
             # Align with neighbors (flocking)
             neighbors = self.model.space.get_neighbors(self.pos, radius=20, include_center=False)
