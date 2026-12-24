@@ -15,7 +15,8 @@ from pipeline.anomaly import AnomalyDetector
 from simulation.model import CrowdModel
 
 # Configuration
-VIEW_PATH = r"C:\Users\user1\Desktop\computer_vision\Crowd_PETS09\S2\L1\Time_12-34\View_001" 
+# Folder of frames (or a video file). Override with the VIEW_PATH environment variable.
+VIEW_PATH = os.getenv("VIEW_PATH", "Crowd_PETS09/S2/L1/Time_12-34/View_001")
 CALIBRATION_FILE = "calibration.xml" # Optional
 OUTPUT_DIR = "output_results"
 
